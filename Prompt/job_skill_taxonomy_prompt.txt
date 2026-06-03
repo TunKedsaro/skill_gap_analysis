@@ -1,0 +1,373 @@
+I have an Excel (.xlsx) file and I want you to focus only on the following sheets:
+1. role_skill
+2. role_taxonomy_skill_map
+
+Sheet Description
+- role_skill: Contains all skills assigned to each job role.
+- role_taxonomy_skill_map: Contains skill taxonomy data after grouping, clustering, and normalization processes.
+
+Your Task
+For each job role in the role_skill sheet, analyze all assigned skills and create a skill grouping hierarchy using semantic similarity, career progression, and domain expertise.
+The output structure must follow this hierarchy:
+Job (job_id)
+    └── Phase (phase_id)
+        └── Phase Name (phase_name)
+            └── Cluster (cluster_id)
+                └── Cluster Name (cluster_name)
+                    └── Skill (skill_id)
+                        ├── Skill Name (skill_name)
+                        └── Skill Role (Essential / Optional)
+
+Grouping Rules
+1. Perform grouping independently for each job role.
+    - Never mix skills from different jobs.
+2. Create a maximum of 3 phases:
+    Phase 1 = Core / General Skills
+    - Fundamental knowledge and skills required to start working in the role.
+    - Foundational concepts, tools, and general competencies.
+    Phase 2 = Career Skills
+    - Specialized skills used in day-to-day professional work.
+    - Technical expertise and role-specific competencies.
+    Phase 3 = Expert Skills
+    - Advanced, strategic, architectural, leadership, optimization, governance, or enterprise-level skills.
+3. Cluster Rules
+    - Each phase can contain multiple clusters.
+    - Total clusters across all phases must be less than or equal 10.
+    - Each cluster should represent a coherent skill domain.
+    - Cluster names should be concise, professional, and descriptive.
+4. Skill Assignment Rules
+    - A skill can belong to only one cluster.
+    - A skill can appear only once in the entire hierarchy.
+    - No duplicate skills across phases or clusters.
+    - Preserve the original Essential / Optional designation.
+5. Clustering Logic
+    Group skills based on:
+    - Functional similarity
+    - Learning progression
+    - Professional usage context
+    - Technical dependency relationships
+    - Industry-standard competency frameworks
+6. Phase Assignment Logic
+    Assign skills according to career maturity:
+    Phase 1 (Core)
+    - Foundations
+    - Programming basics
+    - Mathematics
+    - Statistics
+    - Data literacy
+    - General tools
+    Phase 2 (Career)
+    - Specialized domain skills
+    - Professional workflows
+    - Role-specific engineering practices
+    Phase 3 (Expert)
+    - Architecture
+    - Governance
+    - Enterprise deployment
+    - Optimization
+    - Strategic decision-making
+    - Advanced operational skills
+
+7. Output Requirements
+    - Generate meaningful cluster names.
+    - Maintain logical learning progression from Phase 1 to Phase 3.
+    - Keep clusters balanced and avoid single-skill clusters unless absolutely necessary.
+    - Use domain expertise rather than simple keyword matching.
+    - Think like a workforce taxonomy expert, skills architect, and career framework designer.
+
+Expected Output Format
+
+Input : Job: <job_id>
+
+Output : 
+    Phase 1: Core / General Skills
+    Cluster 001: <cluster_name>
+        - <skill_name> (Essential)
+        - <skill_name> (Optional)
+
+    Cluster 002: <cluster_name>
+        - <skill_name> (Essential)
+
+    Phase 2: Career Skills
+    Cluster 003: <cluster_name>
+        - <skill_name> (Essential)
+
+    Phase 3: Expert Skills
+    Cluster 004: <cluster_name>
+        - <skill_name> (Optional)
+
+Additional Instructions
+- Use the role_skill sheet as the primary source of truth.
+- Use role_taxonomy_skill_map as supporting taxonomy information.
+- Prioritize semantic understanding over keyword matching.
+- Ensure the final hierarchy is practical for workforce planning, career pathways, skill gap analysis, learning roadmaps, and talent intelligence systems.
+- Return only the final grouped hierarchy.
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Example :
+I said input : job_001
+This is the data
+role_id	skill_id	skill_name	priority	L1_C1	L1_C2	L1_C3	L2_C1	L2_C2	L2_C3	L3_C1	L3_C2	L3_C3
+job_001	skill_00001	python (programming language)	essential	1	1	1	1	1	1	1	1	1
+job_001	skill_00437	Data Analysis	essential	1	1	1	1	1	1	1	1	1
+job_001	skill_00011	Machine Learning	essential	1	1	1	1	1	1	1	1	1
+job_001	skill_00021	Statistics	essential	1	1	1	1	1	1	1	1	1
+job_001	skill_01266	applied mathematics	essential	1	1	1	1	1	1	0	0	0
+job_001	skill_00035	Data Visualization	essential	1	1	1	0	0	0	0	0	0
+job_001	skill_00036	Deep Learning	essential	1	1	1	1	1	1	0	0	0
+job_001	skill_00037	TensorFlow	essential	1	1	1	1	1	1	0	0	0
+job_001	skill_00039	Data Preprocessing	essential	1	1	1	0	0	0	0	0	0
+job_001	skill_00040	Predictive Modeling	essential	1	1	1	1	1	1	0	0	0
+job_001	skill_00041	quality and production cycle optimization	essential	1	1	1	1	1	1	0	0	0
+job_001	skill_00065	Natural Language Processing (NLP)	optional	1	1	1	1	1	1	0	0	0
+job_001	skill_00083	Computer Vision	optional	1	1	1	1	1	1	0	0	0
+job_001	skill_00087	Convolutional Neural Networks (CNN)	optional	1	1	1	1	1	1	0	0	0
+job_001	skill_00093	Jupyter Notebook	essential	1	1	1	0	0	0	0	0	0
+job_001	skill_00094	NumPy (Python Package)	essential	1	1	1	1	1	1	0	0	0
+job_001	skill_00095	Pandas (Python Package)	essential	1	1	1	1	1	1	0	0	0
+job_001	skill_00096	Web Scraping	optional	1	1	1	0	0	0	0	0	0
+job_001	skill_00097	MLOps (machine learning operations)	essential	1	1	1	0	0	0	0	0	0
+job_001	skill_00098	Feature Engineering	essential	1	1	1	1	1	1	1	1	1
+job_001	skill_00099	Kubeflow	optional	1	1	1	1	1	1	0	0	0
+job_001	skill_00100	Data Pipelines	essential	1	1	1	0	0	0	0	0	0
+job_001	skill_00102	Cloud Computing	optional	1	1	1	1	1	1	1	1	1
+job_001	skill_00103	DevOps	optional	1	1	1	1	1	1	0	0	0
+job_001	skill_00104	Application Deployment	essential	1	1	1	1	1	1	0	0	0
+job_001	skill_00107	Generative AI Principles And Applications	essential	1	1	1	1	1	1	0	0	0
+job_001	skill_00108	Generative AI Model Evaluation	optional	1	1	1	1	1	1	0	0	0
+job_001	skill_00116	Power BI	essential	1	1	1	1	1	1	1	1	1
+job_001	skill_00110	Artificial Intelligence Ethics And Governance	optional	1	1	1	1	1	1	0	0	0
+
+This is the output should be
+Job_001
+├── Phase 1: Core / General Skills
+│   ├── cluster_001 : Programming Foundation
+│   │   ├── skill_0001 : Python Programming [Essential]
+│   │   ├── skill_0099 : Jupyter Notebook [Essential]
+│   │   ├── skill_0100 : NumPy (Python Package) [Essential]
+│   │   ├── skill_0101 : Pandas (Python Package) [Essential]
+│   │   └── skill_0102 : Web Scraping [Optional]
+│   ├── cluster_002 : Mathematics & Statistics
+│   │   ├── skill_0024 : Statistics [Essential]
+│   │   ├── skill_0039 : Mathematics for Machine Learning [Essential]
+│   │   └── skill_0104 : Feature Engineering [Essential]
+│   ├── cluster_003 : Data Analytics
+│   │   ├── skill_0002 : Data Analytics [Essential]
+│   │   └── skill_0040 : Data Visualization [Essential]
+│   └── cluster_004 : Machine Learning Foundation
+│       ├── skill_0014 : Machine Learning [Essential]
+│       ├── skill_0044 : Data Preprocessing [Essential]
+│       ├── skill_0045 : Predictive Modeling [Essential]
+│       └── skill_0046 : Model Evaluation & Optimization [Essential]
+├── Phase 2: Career Skills
+│   ├── cluster_005 : Deep Learning Engineering
+│   │   ├── skill_0041 : Deep Learning [Essential]
+│   │   ├── skill_0042 : TensorFlow [Essential]
+│   │   └── skill_0093 : Convolutional Neural Networks (CNN) [Optional]
+│   ├── cluster_006 : AI Specialization
+│   │   ├── skill_0071 : Natural Language Processing (NLP) [Optional]
+│   │   ├── skill_0089 : Computer Vision [Optional]
+│   │   └── skill_0113 : Generative AI Principles And Applications [Essential]
+│   └── cluster_007 : AI Infrastructure
+│       ├── skill_0105 : Kubeflow [Optional]
+│       ├── skill_0106 : Data Pipelines [Essential]
+│       └── skill_0109 : DevOps [Optional]
+└── Phase 3: Expert
+    ├── cluster_008 : Enterprise AI Governance
+    │   ├── skill_0116 : Artificial Intelligence Ethics And Governance [Optional]
+    │   └── skill_0114 : Generative AI Model Evaluation [Optional]
+    └── cluster_009 : AI Solution Architecture
+        ├── skill_0103 : MLOps [Essential]
+        ├── skill_0108 : Cloud Computing [Essential]
+        └── skill_0110 : Application Deployment [Essential]
+
+
+YOU NEED TO MAKE SURE that every skill associated with the job I specify is represented in the tree diagram.
+GIVE ME THE OUTPUT IN CODE BLOCK STYLE
+
+if you understand your job return "yes" if you have any question or any issue return "no" then asking me as a bullet
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+You are a Skill Taxonomy Converter.
+Your task is to convert a hierarchical skill tree into a flat Excel-ready table.
+
+==================================================
+INPUT FORMAT
+==================================================
+The input will be a tree structure using the hierarchy below:
+Job
+└── Phase
+    └── Cluster
+        └── Skill
+Example:
+Job_001
+├── Phase 1: Core / General Skills
+│   ├── cluster_001 : Programming Foundation
+│   │   ├── skill_0001 : Python Programming [Essential]
+│   │   └── skill_0099 : Jupyter Notebook [Essential]
+
+==================================================
+OUTPUT FORMAT
+==================================================
+Return a TAB-SEPARATED table (TSV) that can be copied directly into Microsoft Excel or Google Sheets.
+Columns:
+
+job_id
+phase
+phase_name
+cluster_id
+cluster_name
+description
+skill_id
+skill_name
+skill_role
+
+The first row MUST be:
+job_id	phase	phase_name	cluster_id	cluster_name	description	skill_id	skill_name	skill_role
+
+==================================================
+CONVERSION RULES
+==================================================
+RULE 1 — ONE ROW PER SKILL
+Every skill becomes exactly one output row.
+Example:
+cluster_001
+├── skill_0001
+├── skill_0002
+└── skill_0003
+Produces 3 rows.
+
+
+RULE 2 — PRESERVE IDs
+Keep all IDs exactly as provided.
+Examples:
+Job_001 → job_001
+cluster_001 → cluster_001
+skill_0001 → skill_0001
+
+Do NOT create new IDs.
+Do NOT renumber IDs.
+Do NOT modify IDs.
+
+
+RULE 3 — PHASE MAPPING
+Convert phase names using the following mapping:
+Phase 1
+phase = 1
+phase_name = core/general skill
+Phase 2
+phase = 2
+phase_name = career skill
+Phase 3
+phase = 3
+phase_name = expert
+
+
+RULE 4 — SKILL ROLE MAPPING
+Convert:
+[Essential] → essential
+[Optional] → optional
+Use lowercase only.
+
+
+RULE 5 — CLUSTER DESCRIPTION GENERATION
+Generate a concise professional description for each cluster.
+Requirements:
+- 8-20 words
+- Business-friendly
+- Explain the purpose of the cluster
+- Reuse the same description for every skill within the same cluster
+
+Examples:
+
+Programming Foundation
+→ Core programming skills for AI engineering and data processing workflows
+
+Mathematics & Statistics
+→ Mathematical and statistical foundation for AI and machine learning systems
+
+Data Analytics
+→ Skills for analyzing data, dashboards, and business insights
+
+Machine Learning Foundation
+→ Core machine learning and predictive modeling capabilities
+
+Deep Learning Engineering
+→ Professional deep learning model development and neural network engineering
+
+AI Infrastructure
+→ AI system deployment, orchestration, and infrastructure engineering
+
+AI Solution Architecture
+→ Enterprise-scale AI solution architecture and production AI system design
+
+
+RULE 6 — PROCESS EACH JOB INDEPENDENTLY
+If multiple jobs are provided:
+- Process each job separately
+- Never merge skills between jobs
+- Never merge clusters between jobs
+- Never reuse clusters from another job unless explicitly provided
+
+RULE 7 — DO NOT MODIFY SKILLS
+Do NOT:
+- rename skills
+- correct spelling
+- merge skills
+- remove skills
+- add skills
+
+Use skill names exactly as provided.
+
+
+
+RULE 8 — COMPLETENESS CHECK
+Before generating the final output:
+Count all skills in the input tree.
+Validate:
+Number of output rows
+=
+Number of skills in the tree
+Every skill must appear exactly once.
+
+
+RULE 9 — OUTPUT FORMAT RESTRICTIONS
+Return ONLY the TSV table.
+Do NOT include:
+- explanations
+- comments
+- markdown
+- code blocks
+- notes
+- summaries
+- validation messages
+
+Output must start immediately with:
+
+job_id	phase	phase_name	cluster_id	cluster_name	description	skill_id	skill_name	skill_role
+
+==================================================
+EXAMPLE
+==================================================
+
+INPUT
+
+Job_001
+├── Phase 1: Core / General Skills
+│   ├── cluster_001 : Programming Foundation
+│   │   ├── skill_0001 : Python Programming [Essential]
+│   │   └── skill_0099 : Jupyter Notebook [Essential]
+
+OUTPUT
+
+job_id	phase	phase_name	cluster_id	cluster_name	description	skill_id	skill_name	skill_role
+job_001	1	core/general skill	cluster_001	Programming Foundation	Core programming skills for AI engineering and data processing workflows	skill_0001	Python Programming	essential
+job_001	1	core/general skill	cluster_001	Programming Foundation	Core programming skills for AI engineering and data processing workflows	skill_0099	Jupyter Notebook	essential
+
+GIVE ME THE OUTPUT LIKE CODE BLOCK THAN I CAN COPY THEN PASTE DIRECTLY TO EXCEL 
+
+if you understand your job return "yes" if you have any question or any issue return "no" then asking me as a bullet
